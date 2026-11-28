@@ -145,6 +145,10 @@ function App() {
 
       <div className="ticks"></div>
       <section id="spacer"></section>
+
+      <footer className="footer">
+        <p>&copy; {new Date().getFullYear()}</p>
+      </footer>
     </>
   )
 }

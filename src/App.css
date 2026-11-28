@@ -182,3 +182,13 @@
     border-right-color: var(--border);
   }
 }
+
+.footer {
+  padding: 16px;
+  text-align: center;
+  color: var(--text);
+}
+
+.footer p {
+  margin: 0;
+}

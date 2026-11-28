@@ -4,11 +4,41 @@ import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import './App.css'
 
+type Theme = 'light' | 'dark'
+
+function getInitialTheme(): Theme {
+  const current = document.documentElement.dataset.theme
+  return current === 'dark' ? 'dark' : 'light'
+}
+
 function App() {
   const [count, setCount] = useState(0)
+  const [theme, setTheme] = useState<Theme>(getInitialTheme)
+
+  const toggleTheme = () => {
+    const next: Theme = theme === 'dark' ? 'light' : 'dark'
+    setTheme(next)
+    document.documentElement.dataset.theme = next
+    try {
+      localStorage.setItem('theme', next)
+    } catch {
+      // storage unavailable; theme just won't persist
+    }
+  }
 
   return (
     <>
+      <header className="app-header">
+        <span className="brand">factory-test-repo</span>
+        <button
+          type="button"
+          className="theme-toggle"
+          onClick={toggleTheme}
+          aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+        >
+          {theme === 'dark' ? '☀️ Light' : '🌙 Dark'}
+        </button>
+      </header>
       <section id="center">
         <div className="hero">
           <img src={heroImg} className="base" width="170" height="179" alt="" />
